@@ -1,0 +1,12 @@
+{
+  "name": "tobi-skills",
+  "owner": { "name": "Tobias" },
+  "description": "Agent skills by Tobias.",
+  "plugins": [
+    {
+      "name": "tobi-skills",
+      "source": "./",
+      "description": "Agent skills by Tobias."
+    }
+  ]
+}
