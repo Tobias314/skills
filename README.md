@@ -8,6 +8,7 @@ They work in Claude Code and in other agents that read `SKILL.md` files.
 | Skill | What it does |
 | --- | --- |
 | [`gh-comments`](skills/gh-comments/SKILL.md) | Work through the open comments on the current branch's GitHub PR: fix and resolve valid ones, reply to wrong or unclear ones and leave them open. Scope: `mine` or `all`. Needs `gh` and `jq`. |
+| [`herdr-core`](skills/herdr-core/SKILL.md) | Use herdr-core (`hc`) inside Herdr Desktop / herdr-core terminals to start and coordinate agents, run background tasks and servers, and control terminals. From [mifal](https://github.com/romiluz13/mifal), originally [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) (Apache-2.0). |
 
 ## Install
 
