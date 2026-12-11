@@ -56,7 +56,7 @@ Commit each fix (or a group of fixes for the same concern) with a message that n
 
 ## 7. Respond
 
-Reply bodies go on stdin. The script adds a hidden marker so the next run skips the reply.
+Reply bodies go on stdin. The script adds a note that Claude wrote the reply and a hidden marker so the next run skips it.
 
 Review threads:
 

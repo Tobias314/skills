@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Write back to a pull request. Reply bodies are read from stdin and get the
-# gh-comments marker appended, so fetch-comments.sh skips them on the next run.
+# Write back to a pull request. Reply bodies are read from stdin and get a note
+# that Claude wrote them, plus the gh-comments marker, so fetch-comments.sh skips
+# them on the next run.
 #
 # Usage:
 #   respond.sh reply THREAD_ID          < body   reply inside a review thread
@@ -11,6 +12,7 @@
 set -euo pipefail
 
 MARKER='<!-- gh-comments -->'
+CLAUDE_NOTE='_This comment was written by Claude._'
 cmd="${1:-}"
 
 body_from_stdin() {
@@ -20,7 +22,7 @@ body_from_stdin() {
     echo "error: empty body on stdin" >&2
     exit 2
   fi
-  printf '%s\n\n%s' "$body" "$MARKER"
+  printf '%s\n\n%s\n\n%s' "$body" "$CLAUDE_NOTE" "$MARKER"
 }
 
 case "$cmd" in
@@ -51,7 +53,7 @@ case "$cmd" in
       --jq '.data.addReaction.reaction.content'
     ;;
   *)
-    sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
+    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' >&2
     exit 2
     ;;
 esac
